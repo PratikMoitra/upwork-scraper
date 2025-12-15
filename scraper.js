@@ -3,11 +3,11 @@
  * Handles Cloudflare, anti-bot protection, and job data extraction
  */
 
-const puppeteer = require("puppeteer");
+const puppeteerExtra = require("puppeteer-extra");
 const StealthPlugin = require("puppeteer-extra-plugin-stealth");
 
 // Use stealth mode to avoid detection
-puppeteer.use(StealthPlugin());
+const puppeteer = puppeteerExtra.use(StealthPlugin());
 
 class UpworkScraper {
   constructor(options = {}) {
