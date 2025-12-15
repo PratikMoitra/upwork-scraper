@@ -1,0 +1,9 @@
+{
+  "searchUrl": "https://www.upwork.com/nx/search/jobs/?q=node.js",
+  "maxJobs": 50,
+  "navigationTimeout": 60000,
+  "waitUntilEvent": "domcontentloaded",
+  "scrollDelay": [1000, 3000],
+  "enableScreenshots": false,
+  "retryAttempts": 2
+}

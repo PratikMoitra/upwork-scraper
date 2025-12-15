@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 2,
+  "name": "upwork-jobs-scraper",
+  "title": "Upwork Jobs Scraper",
+  "description": "Robust actor for scraping Upwork job listings with anti-bot protection and Cloudflare bypass. Extracts job titles, descriptions, budgets, skills, and more.",
+  "version": "2.0.0",
+  "meta": {
+    "categories": [
+      "SCRAPING",
+      "JOB_BOARDS"
+    ],
+    "documentation": "README.md",
+    "author": "Upwork Scraper Team"
+  },
+  "input": {
+    "title": "Upwork Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "searchUrl": {
+        "title": "Upwork Search URL",
+        "description": "The Upwork search results URL to scrape. Example: https://www.upwork.com/nx/search/jobs/?q=node.js",
+        "type": "string",
+        "editor": "textinput",
+        "isRequired": true,
+        "example": "https://www.upwork.com/nx/search/jobs/?q=node.js"
+      },
+      "maxJobs": {
+        "title": "Maximum Jobs to Scrape",
+        "description": "Maximum number of jobs to extract from the search results. Default: 50",
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "proxyUrl": {
+        "title": "Proxy URL (Optional)",
+        "description": "Optional proxy URL for requests. Example: http://user:password@proxy.com:8080",
+        "type": "string",
+        "editor": "textinput"
+      },
+      "navigationTimeout": {
+        "title": "Navigation Timeout (ms)",
+        "description": "How long to wait for page navigation in milliseconds. Default: 60000",
+        "type": "integer",
+        "default": 60000,
+        "minimum": 10000,
+        "maximum": 300000
+      },
+      "waitUntilEvent": {
+        "title": "Wait Until Event",
+        "description": "Wait for page load event",
+        "type": "string",
+        "default": "domcontentloaded",
+        "enum": [
+          "domcontentloaded",
+          "load",
+          "networkidle2",
+          "networkidle0"
+        ]
+      },
+      "scrollDelay": {
+        "title": "Scroll Delay Range (ms)",
+        "description": "Random delay between min and max milliseconds while scrolling",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "default": [1000, 3000],
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "enableScreenshots": {
+        "title": "Enable Screenshots",
+        "description": "Save screenshots for debugging purposes",
+        "type": "boolean",
+        "default": false
+      },
+      "retryAttempts": {
+        "title": "Retry Attempts",
+        "description": "Number of times to retry if scraping fails. Default: 2",
+        "type": "integer",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 5
+      }
+    },
+    "required": ["searchUrl"]
+  },
+  "dockerfile": "Dockerfile",
+  "resources": {
+    "memoryMbytes": 1024,
+    "cpuCores": 1
+  },
+  "restartable": true,
+  "timeout": 3600
+}

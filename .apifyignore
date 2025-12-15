@@ -1,0 +1,17 @@
+*.log
+*.png
+node_modules/
+.git
+.gitignore
+.env
+*.bak
+.DS_Store
+dist/
+build/
+apify_storage/
+screenshots/
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
